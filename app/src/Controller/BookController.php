@@ -14,6 +14,7 @@ use Symfony\Component\Serializer\SerializerInterface;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 final class BookController extends AbstractController
 {
@@ -33,7 +34,7 @@ final class BookController extends AbstractController
             $jsonBook = $serializer->serialize($book, 'json', ['groups' => 'getBooks']);
             return new JsonResponse($jsonBook, Response::HTTP_OK, [], true);
         }
-        return new JsonResponse(null, Response::HTTP_NOT_FOUND);
+        throw new NotFoundHttpException('Livre non trouvé');
     }
 
     #[Route('/api/books/{id}', name: 'deleteBook', methods: ['DELETE'])]
